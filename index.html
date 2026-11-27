@@ -420,7 +420,7 @@ const SAV = (() => {
         for (const v of variables) {
           if (v.type === 0) {
             const val = getF64(view, dpos, le); dpos += 8;
-            const isMiss = (val > 1.7e308 || isNaN(val));
+            const isMiss = (Math.abs(val) > 1.7e308 || isNaN(val)); // SPSS 시스템결측 = -1.797e308
             numRow[v.name] = isMiss ? '' : (val % 1 === 0 ? val : parseFloat(val.toFixed(10)));
             strRow[v.name]  = isMiss ? '' : (v.valMap[val] !== undefined ? v.valMap[val] : numRow[v.name]);
           } else {
@@ -457,7 +457,7 @@ const SAV = (() => {
         for (const v of variables) {
           if (v.type === 0) {
             const val = curCase[si++];
-            const isMiss = (val === null || val > 1.7e308 || isNaN(val));
+            const isMiss = (val === null || Math.abs(val) > 1.7e308 || isNaN(val));
             numRow[v.name] = isMiss ? '' : (val % 1 === 0 ? val : parseFloat(val.toFixed(10)));
             strRow[v.name]  = isMiss ? '' : (v.valMap[val] !== undefined ? v.valMap[val] : numRow[v.name]);
           } else {
