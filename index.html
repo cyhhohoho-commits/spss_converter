@@ -545,7 +545,7 @@ const SAV = (() => {
             const b = numRows[r][sv.name];
             if (b instanceof Uint8Array) { merged.set(b, off); off += b.length; }
           }
-          const s = toText(merged, W);
+          const s = toText(merged, null); // W로 자르지 않음: SPSS가 한글이 경계에 걸릴 때 넣는 빈 바이트(NUL) 때문에 끝 글자가 빠짐
           numRows[r][v.name] = s;
           strRows[r][v.name]  = s;
         }
